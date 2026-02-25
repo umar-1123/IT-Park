@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Park Ultra - Next-Gen Platform</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script defer src="./app.js"></script>
+
+</head>
+
+<body>
+    <div class="scanline"></div>
+    <div class="grid-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-logo" onclick="showSection('dashboard')">⚡ IT PARK ULTRA</div>
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="showSection('dashboard')">🏠 Dashboard</li>
+            <li class="nav-item" onclick="showSection('camera')">📹 Camera</li>
+            <li class="nav-item" onclick="showSection('global-chat')">💬 Global Chat</li>
+            <li class="nav-item" onclick="showSection('dm')">📨 DM</li>
+            <li class="nav-item" onclick="showSection('copilot')">🤖 AI Copilot</li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="dashboard-grid">
+                <!-- Contacts -->
+                <div class="contacts-sidebar">
+                    <h3>👥 CONTACTS</h3>
+                    <div class="contact-item active" onclick="openDM('Alisher')">
+                        <div class="contact-avatar">A</div>
+                        <div class="contact-info">
+                            <div class="contact-name">Alisher</div>
+                            <div class="contact-status">Online</div>
+                        </div>
+                    </div>
+                    <div class="contact-item" onclick="openDM('Dilshod')">
+                        <div class="contact-avatar">D</div>
+                        <div class="contact-info">
+                            <div class="contact-name">Dilshod</div>
+                            <div class="contact-status">Away</div>
+                        </div>
+                    </div>
+                    <div class="contact-item" onclick="openDM('Madina')">
+                        <div class="contact-avatar">M</div>
+                        <div class="contact-info">
+                            <div class="contact-name">Madina</div>
+                            <div class="contact-status">Online</div>
+                        </div>
+                    </div>
+                    <div class="contact-item" onclick="openDM('Jamshid')">
+                        <div class="contact-avatar">J</div>
+                        <div class="contact-info">
+                            <div class="contact-name">Jamshid</div>
+                            <div class="contact-status">Offline</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat -->
+                <div class="chat-panel">
+                    <div class="chat-header">
+                        <div class="chat-title">💬 GLOBAL CHAT</div>
+                    </div>
+                    <div class="chat-messages" id="globalMessages">
+                        <div class="message">
+                            <div class="message-header">
+                                <div class="message-avatar">S</div>
+                                <div class="message-name">SYSTEM</div>
+                                <div class="message-time">12:00</div>
+                            </div>
+                            <div class="message-content">
+                                🚀 Welcome to IT Park Ultra! Start chatting with your team!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <button class="voice-btn" onclick="toggleVoice()" title="Voice Command">🎤</button>
+                        <input type="text" class="chat-input" id="globalChatInput" placeholder="Type your message...">
+                        <button class="send-btn" onclick="sendGlobalMessage()">➤</button>
+                    </div>
+                </div>
+
+                <!-- Copilot -->
+                <div class="copilot-panel">
+                    <div class="copilot-header">
+                        <span class="copilot-icon">🤖</span>
+                        <span class="copilot-title">AI COPILOT</span>
+                    </div>
+                    <div class="code-editor">
+                        <textarea id="copilotEditor" placeholder="// AI Copilot - Your coding assistant
+// Type your code here or ask for help...
+
+function exampleFunction() {
+    console.log('AI-powered coding!');
+}"></textarea>
+                    </div>
+                    <div class="copilot-actions">
+                        <button class="copilot-btn" onclick="copilotHelp('explain')">📖 Explain Code</button>
+                        <button class="copilot-btn" onclick="copilotHelp('fix')">🔧 Fix Bugs</button>
+                        <button class="copilot-btn" onclick="copilotHelp('optimize')">⚡ Optimize</button>
+                        <button class="copilot-btn" onclick="copilotHelp('generate')">✨ Generate</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Camera Section -->
+        <section id="camera" class="section">
+            <div class="camera-container">
+                <h2
+                    style="font-family: 'Orbitron', sans-serif; font-size: 28px; margin-bottom: 20px; color: var(--neon-blue);">
+                    📹 FACE DETECTION</h2>
+                <div class="video-wrapper">
+                    <video id="cameraFeed" autoplay playsinline></video>
+                    <div class="face-overlay"></div>
+                    <div class="camera-status">
+                        <div class="status-dot"></div>
+                        <span id="cameraStatusText">SCANNING...</span>
+                    </div>
+                </div>
+                <div class="camera-controls">
+                    <button class="cam-btn" onclick="startCamera()">▶️ Start Camera</button>
+                    <button class="cam-btn" onclick="stopCamera()">⏹️ Stop Camera</button>
+                    <button class="cam-btn" onclick="capturePhoto()">📸 Capture</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Chat Section -->
+        <section id="global-chat" class="section">
+            <div class="chat-panel" style="height: 80vh;">
+                <div class="chat-header">
+                    <div class="chat-title">🌍 GLOBAL CHAT ROOM</div>
+                </div>
+                <div class="chat-messages" id="globalOnlyMessages">
+                    <div class="message">
+                        <div class="message-header">
+                            <div class="message-avatar">S</div>
+                            <div class="message-name">SYSTEM</div>
+                            <div class="message-time">12:00</div>
+                        </div>
+                        <div class="message-content">
+                            🌍 Global chat is now active! Everyone can see your messages here.
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <button class="voice-btn" onclick="toggleVoice()" title="Voice Command">🎤</button>
+                    <input type="text" class="chat-input" id="globalOnlyInput" placeholder="Type your message...">
+                    <button class="send-btn" onclick="sendGlobalOnlyMessage()">➤</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DM Section -->
+        <section id="dm" class="section">
+            <div style="text-align: center; padding: 100px 20px;">
+                <h2
+                    style="font-family: 'Orbitron', sans-serif; font-size: 48px; margin-bottom: 30px; color: var(--neon-purple);">
+                    📨 PRIVATE MESSAGES</h2>
+                <p style="font-size: 20px; color: rgba(255, 255, 255, 0.6); margin-bottom: 40px;">Select a contact from
+                    the sidebar or dashboard to start a private conversation</p>
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <button class="cam-btn" onclick="openDM('Alisher')">💬 Message Alisher</button>
+                    <button class="cam-btn" onclick="openDM('Dilshod')">💬 Message Dilshod</button>
+                    <button class="cam-btn" onclick="openDM('Madina')">💬 Message Madina</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Copilot Section -->
+        <section id="copilot" class="section">
+            <div class="copilot-panel" style="height: 80vh;">
+                <div class="copilot-header">
+                    <span class="copilot-icon">🤖</span>
+                    <span class="copilot-title">AI COPILOT - YOUR CODING ASSISTANT</span>
+                </div>
+                <div class="code-editor" style="flex: 1;">
+                    <textarea id="fullCopilotEditor" placeholder="// AI Copilot - Your intelligent coding assistant
+// Ask me anything about programming!
+
+// Example:
+// 'How do I create a function?'
+// 'Fix my code'
+// 'Optimize this algorithm'
+
+function greet(name) {
+    return 'Hello, ' + name + '!';
+}
+
+console.log(greet('Developer'));"></textarea>
+                </div>
+                <div class="copilot-actions">
+                    <button class="copilot-btn" onclick="copilotHelp('explain')">📖 Explain Code</button>
+                    <button class="copilot-btn" onclick="copilotHelp('fix')">🔧 Fix Bugs</button>
+                    <button class="copilot-btn" onclick="copilotHelp('optimize')">⚡ Optimize</button>
+                    <button class="copilot-btn" onclick="copilotHelp('generate')">✨ Generate Code</button>
+                    <button class="copilot-btn" onclick="copilotHelp('document')">📝 Add Comments</button>
+                    <button class="copilot-btn" onclick="copilotHelp('refactor')">♻️ Refactor</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DM Modal -->
+    <div class="dm-modal" id="dmModal">
+        <div class="dm-window">
+            <div class="dm-header">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="contact-avatar" id="dmAvatar">A</div>
+                    <div>
+                        <div class="contact-name" style="font-size: 20px;" id="dmName">Alisher</div>
+                        <div class="contact-status" style="color: var(--neon-green);">Online</div>
+                    </div>
+                </div>
+                <button class="dm-close" onclick="closeDM()">✕</button>
+            </div>
+            <div class="chat-messages" id="dmMessages" style="flex: 1; margin: 20px;">
+            </div>
+            <div class="chat-input-container" style="padding: 0 20px 20px;">
+                <button class="voice-btn" onclick="toggleVoice()" title="Voice Command">🎤</button>
+                <input type="text" class="chat-input" id="dmInput" placeholder="Type private message...">
+                <button class="send-btn" onclick="sendDM()">➤</button>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
